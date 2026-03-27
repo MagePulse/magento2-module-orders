@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+  ~ MagePulse
+  ~
+  ~ NOTICE OF LICENSE
+  ~
+  ~ This source file is subject to the MagePulse Proprietary EULA
+  ~ that is bundled with this package in the file LICENSE.
+  ~ It is also available through the world-wide-web at this URL:
+  ~ https://magepulse.com/legal/magento-license/
+  ~
+  ~ @category    MagePulse
+  ~ @package     MagePulse_Orders
+  ~ @copyright   Copyright (c) MagePulse (https://magepulse.com)
+  ~ @license     https://magepulse.com/legal/magento-license/  MagePulse Proprietary EULA
+  ~
+  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Register the Orders collector in the Collector pool -->
+    <type name="MagePulse\Collector\Model\CollectorPool">
+        <arguments>
+            <argument name="collectors" xsi:type="array">
+                <item name="mainGroup" xsi:type="array">
+                    <item name="orders" xsi:type="object">MagePulse\Orders\Model\Collectors\OrdersModel</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Register with Core's ModuleRegistry for the admin Modules page -->
+    <type name="MagePulse\Core\Model\ModuleRegistry">
+        <arguments>
+            <argument name="modules" xsi:type="array">
+                <item name="magepulse/magento2-module-orders" xsi:type="array">
+                    <item name="composer_package" xsi:type="string">magepulse/magento2-module-orders</item>
+                    <item name="module_name" xsi:type="string">MagePulse_Orders</item>
+                    <item name="name" xsi:type="string">MagePulse Orders</item>
+                    <item name="description" xsi:type="string">Adds order count, revenue, and status breakdown to the MagePulse Collector payload.</item>
+                    <item name="version" xsi:type="string">1.0.0</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>
