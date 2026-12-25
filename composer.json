@@ -16,6 +16,7 @@
   },
   "license": "proprietary",
   "require": {
+    "php": ">=8.1",
     "magento/framework": ">=2.3.0",
     "magepulse/magento2-module-core": "*",
     "magepulse/magento2-module-collector": "*",
