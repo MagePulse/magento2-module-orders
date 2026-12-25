@@ -2,7 +2,7 @@
   "name": "magepulse/magento2-module-orders",
   "description": "Adds order data to the MagePulse Collector payload.",
   "type": "magento2-module",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "authors": [
     {
       "name": "Clive Walkden",
